@@ -7,7 +7,7 @@ public class Day1 {
     public static void main(String[] args) {
 
         try {
-            ArrayList<String> input = InputReader.getInput("day1");
+            ArrayList<String> input = InputReader.getInputAsList("day1");
             List<Integer> result = solve(input);
             for (int i = 0; i < result.size(); i++) {
                 System.out.println("Part " + (i + 1) + ": " + result.get(i));
