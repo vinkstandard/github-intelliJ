@@ -27,4 +27,20 @@ public class InputReader {
         }
         throw new IllegalStateException("File vuoto");
     }
+
+    public static char[][] getInputAsGrid(String day) throws IOException{
+        File file = new File(FILEPATH + day + ".txt");
+        BufferedReader br = new BufferedReader(new FileReader(file));
+        String st;
+        ArrayList<String> input = new ArrayList<>();
+
+        while ((st = br.readLine()) != null) {
+            input.add(st);
+        }
+        char[][] grid = new char[input.size()][input.getFirst().length()];
+        for(int i = 0; i < input.size(); i++){
+            grid[i] = input.get(i).toCharArray();
+        }
+        return grid;
+    }
 }
