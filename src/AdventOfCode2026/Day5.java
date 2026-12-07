@@ -16,13 +16,11 @@ public class Day5 {
 
     public static int solvePartOne(String input) {
         String[] buttons = input.replace("[", "").replace("]", "").split(" ");
-        System.out.println(Arrays.toString(buttons));
-
         Set<String> uniqueNums = new HashSet<>();
         List<String> currentNums = new ArrayList<>();
+
         currentNums.add("0");
         uniqueNums.add("0");
-
         for (int step = 0; step < 3; step++) {
             List<String> toProcess = new ArrayList<>(currentNums);
             currentNums.clear();
@@ -38,7 +36,6 @@ public class Day5 {
         return uniqueNums.stream().mapToInt(Integer::parseInt).sum();
     }
 
-
     public static int solvePartTwo(String input) {
         String[] buttons = input.replace("[", "").replace("]", "").split(" ");
         Set<String> uniqueNums = new HashSet<>();
@@ -46,15 +43,14 @@ public class Day5 {
 
         uniqueNums.add("0");
         toVisit.add("0");
-
-        while(!toVisit.isEmpty()){
+        while (!toVisit.isEmpty()) {
             List<String> tempList = new ArrayList<>(toVisit);
             toVisit.clear();
 
-            for(String num : tempList){
-                for(String btn : buttons) {
+            for (String num : tempList) {
+                for (String btn : buttons) {
                     String result = handleBtnClick(btn, num, true);
-                    if(!uniqueNums.contains(result)){
+                    if (!uniqueNums.contains(result)) {
                         uniqueNums.add(result);
                         toVisit.add(result);
                     }
@@ -64,54 +60,33 @@ public class Day5 {
         return uniqueNums.stream().mapToInt(Integer::parseInt).sum();
     }
 
-
-
-    // parsing madness
     public static String handleBtnClick(String button, String currentValue, boolean part2) {
         int value = Integer.parseInt(currentValue);
+        StringBuilder sb = new StringBuilder(currentValue);
+        String returnValue;
 
-        // [*A]
-        if (button.contains("*")){
-            String result = String.valueOf(value * Integer.parseInt(button.replaceAll("[^0-9]", "")));
-            if(result.length() > 4 && part2) return currentValue;
-            return result;
-
-        }
-        // [/A]
-        if (button.contains("/")){
-            String result = String.valueOf(value / Integer.parseInt(button.replaceAll("[^0-9]", "")));
-            if(result.length() > 4 && part2) return currentValue;
-            return result;
-
-        }
-
-        // [A->B]
-        if (button.contains("->")) {
+        if (button.contains("*"))
+            returnValue = String.valueOf(value * Integer.parseInt(button.replaceAll("[^0-9]", ""))); // [*A]
+        else if (button.contains("/"))
+            returnValue = String.valueOf(value / Integer.parseInt(button.replaceAll("[^0-9]", ""))); // [/A]
+        else if (button.contains("->")) { // [A->B]
             String[] nums = button.split("->");
             if (currentValue.equals("0")) return nums[1];
             return currentValue.replaceAll(nums[0], nums[1]);
-        }
-
-        // [oct]
-        if (button.equals("oct")){
-            String oct = Integer.toOctalString(value);
-            if(oct.length() > 4 && part2) return currentValue;
-            return oct;
-        }
-
-        StringBuilder sb = new StringBuilder(currentValue);
-        // [bksp]
-        if (button.equals("bksp")) {
+        } else if (button.equals("oct")) { // [oct]
+            returnValue = Integer.toOctalString(value);
+        } else if (button.equals("bksp")) { // [bksp]
             if (currentValue.length() == 1) return "0";
             return sb.deleteCharAt(sb.length() - 1).toString();
-        }
-
-        // [A]
-        if (currentValue.equals("0")) {
-            return button;
+        } else if (currentValue.equals("0")) { // [A]
+            returnValue = button;
         } else {
-            if(currentValue.length() + 1 > 4 && part2) return currentValue;
-            return sb.append(button).toString();
+            returnValue = sb.append(button).toString();
+        }
+        if (part2 && returnValue.length() > 4) {
+            return currentValue;
+        } else {
+            return returnValue;
         }
     }
 }
